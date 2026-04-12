@@ -1,0 +1,47 @@
+{% extends 'library/base.html' %}
+{% block title %}Publisher Admin — KitabGhar{% endblock %}
+
+{% block content %}
+<h1 class="font-display text-3xl text-white mb-6">Publisher Dashboard</h1>
+
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div class="muted">Your published books</div>
+    <a href="{% url 'create_book' %}" class="px-4 py-2 rounded-md bg-[rgba(255,184,107,0.14)] text-accent-500">New book</a>
+  </div>
+
+  {% if books %}
+    {% for book in books %}
+      <div class="card p-5 rounded-lg flex items-start justify-between">
+        <div class="max-w-[70%]">
+          <div class="text-white font-semibold text-lg">{{ book.title }}</div>
+          <div class="muted text-sm mt-1">{{ book.description|truncatechars:120 }}</div>
+          <div class="muted text-xs mt-2">{{ book.copies_count }} copies • {{ book.borrowed_count }} borrowed</div>
+        </div>
+
+        <div class="flex flex-col gap-3 items-end">
+          <!-- Add copy form (existing) -->
+          <form method="post" action="{% url 'publisher_add_copy' book.pk %}">
+            {% csrf_token %}
+            <button class="px-3 py-1 rounded-md bg-[rgba(255,255,255,0.02)] text-sm">+ Add copy</button>
+          </form>
+
+          <!-- Details / Edit / Delete -->
+          <div class="flex gap-2">
+            <a href="{% url 'book_detail' book.pk %}" class="text-accent-500 text-sm px-3 py-1 rounded-md hover:underline">Details</a>
+
+            <a href="{% url 'publisher_edit_book' book.pk %}" class="px-3 py-1 rounded-md bg-[rgba(255,255,255,0.02)] text-sm">Edit</a>
+
+            <!-- Link to confirm-delete page (GET) so confirm_delete.html is used -->
+            <a href="{% url 'publisher_delete_book' book.pk %}" class="px-3 py-1 rounded-md bg-rose-600 text-white text-sm hover:opacity-95">
+              Delete
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="muted">No published books yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

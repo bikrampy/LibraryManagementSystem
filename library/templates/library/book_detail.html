@@ -1,0 +1,43 @@
+{% extends 'library/base.html' %}
+{% block title %}{{ book.title }} — Book Details{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto animate-fade-up">
+  <div class="card rounded-xl p-8 border border-[rgba(255,255,255,0.03)]">
+    <h1 class="text-3xl font-semibold text-white mb-3">{{ book.title }}</h1>
+    <p class="muted leading-relaxed mb-6">{{ book.description }}</p>
+
+    <h3 class="text-xl font-semibold text-white mb-3">Preview</h3>
+    <div class="flex gap-4 flex-wrap">
+      {% if book.preview_page_1 %}
+        <img src="{{ book.preview_page_1.url }}" alt="Preview 1" class="w-40 h-auto rounded-lg border border-[rgba(255,255,255,0.03)] shadow-sm" />
+      {% endif %}
+      {% if book.preview_page_2 %}
+        <img src="{{ book.preview_page_2.url }}" alt="Preview 2" class="w-40 h-auto rounded-lg border border-[rgba(255,255,255,0.03)] shadow-sm" />
+      {% endif %}
+      {% if book.preview_page_3 %}
+        <img src="{{ book.preview_page_3.url }}" alt="Preview 3" class="w-40 h-auto rounded-lg border border-[rgba(255,255,255,0.03)] shadow-sm" />
+      {% endif %}
+    </div>
+
+    {% if user.is_authenticated %}
+      {% if not user.is_publisher %}
+        <a href="{% url 'borrow_book' book.pk %}" class="inline-block mt-6 px-5 py-2 rounded-lg bg-[rgba(255,184,107,0.14)] text-accent-500 hover:opacity-90 transition font-medium">Borrow</a>
+      {% endif %}
+
+      {% if user == book.publisher or user_has_borrow %}
+        <h3 class="text-xl font-semibold text-white mt-10 mb-3">Read (view-only)</h3>
+        <div class="rounded-lg overflow-hidden border border-[rgba(255,255,255,0.03)] shadow-md">
+          <iframe src="{% url 'view_book_pdf' book.pk %}" class="w-full h-[600px] bg-white"></iframe>
+        </div>
+      {% endif %}
+    {% else %}
+      <p class="mt-6 muted">Please <a href="{% url 'login' %}" class="text-accent-500 hover:underline">login</a> to borrow or read.</p>
+    {% endif %}
+
+    {% if error %}
+      <p class="mt-4 text-rose-400 font-medium">{{ error }}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

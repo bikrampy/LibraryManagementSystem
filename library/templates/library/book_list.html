@@ -1,0 +1,24 @@
+{% extends 'library/base.html' %}
+{% block title %}Books — KitabGhar{% endblock %}
+
+{% block content %}
+<h2 class="font-display text-3xl text-white mb-6">Catalogue</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  {% for book in books %}
+  <article class="card rounded-xl p-6 h-full flex flex-col justify-between">
+    <div>
+      <a href="{% url 'book_detail' book.pk %}" class="text-white font-display text-xl hover:text-accent-500 transition">{{ book.title }}</a>
+      <p class="muted mt-2 text-sm">{% if book.publisher %}By {{ book.publisher.username }}{% endif %}</p>
+      <p class="muted mt-3 text-sm">{{ book.description|truncatechars:120 }}</p>
+    </div>
+
+    <div class="mt-4 flex items-center justify-between">
+      <div class="text-xs muted">
+        {{ book.copies_count }} copies • {{ book.borrowed_count }} borrowed
+      </div>
+      <a href="{% url 'book_detail' book.pk %}" class="px-3 py-1 rounded-md bg-[rgba(255,184,107,0.12)] text-accent-500 text-sm">Open</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

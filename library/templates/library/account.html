@@ -1,0 +1,60 @@
+{% extends 'library/base.html' %}
+{% block title %}Account Settings — Library{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto animate-fade-up">
+  <div class="card rounded-xl p-8 border border-gray-200">
+    <h1 class="text-2xl font-semibold text-slate-800 mb-4">Account Settings</h1>
+
+    <p class="text-sm muted mb-6">Update your profile information below. You can change your name, email, and password.</p>
+
+    <!-- Profile update form -->
+    <form method="post" class="space-y-6">
+      {% csrf_token %}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium muted mb-1">First name</label>
+          {{ form.first_name }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium muted mb-1">Last name</label>
+          {{ form.last_name }}
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium muted mb-1">Email</label>
+        {{ form.email }}
+      </div>
+
+      <div class="flex gap-4 items-center pt-2">
+        <button type="submit" class="px-5 py-2 rounded-lg bg-primary text-white font-medium shadow hover:opacity-90 transition">Save profile</button>
+        <a href="#password" class="text-sm text-accent hover:underline">Change password</a>
+      </div>
+    </form>
+
+    <!-- Password change -->
+    <div id="password" class="mt-12">
+      <h2 class="text-xl font-semibold text-slate-800 mb-3">Change Password</h2>
+      <p class="text-sm muted mb-4">Update your password below. Leave fields blank to keep your current password.</p>
+
+      <form method="post" class="space-y-5">
+        {% csrf_token %}
+
+        <input type="password" name="old_password" placeholder="Current password" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent" />
+
+        <input type="password" name="new_password1" placeholder="New password" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent" />
+
+        <input type="password" name="new_password2" placeholder="Confirm new password" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent" />
+
+        <div class="flex gap-4 items-center">
+          <button type="submit" class="px-5 py-2 rounded-lg bg-accent text-white font-medium shadow hover:opacity-95 transition">Update password</button>
+          <span class="text-sm text-slate-500">Password must be at least 8 characters.</span>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

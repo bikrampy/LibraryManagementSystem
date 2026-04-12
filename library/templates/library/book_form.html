@@ -1,0 +1,60 @@
+{% extends 'library/base.html' %}
+{% block title %}{% if editing %}Edit Book — KitabGhar{% else %}Create Book — KitabGhar{% endif %}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto animate-fade-up">
+  <div class="card rounded-xl p-8 border border-[rgba(255,255,255,0.03)]">
+    <h1 class="text-3xl font-semibold text-white mb-6">
+      {% if editing %}Edit Book{% else %}Create a New Book{% endif %}
+    </h1>
+
+    <form method="post" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <div class="space-y-2 text-rose-400">
+        {{ form.non_field_errors }}
+      </div>
+
+      <div class="space-y-2">
+        <label class="block muted text-sm font-medium">Title</label>
+        {{ form.title }}
+        {% if form.title.errors %}
+          <p class="text-rose-400 text-sm mt-1">{{ form.title.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="space-y-2">
+        <label class="block muted text-sm font-medium">Description</label>
+        {{ form.description }}
+        {% if form.description.errors %}
+          <p class="text-rose-400 text-sm mt-1">{{ form.description.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="space-y-2">
+        <label class="block muted text-sm font-medium">PDF File</label>
+        {{ form.pdf }}
+        {% if form.pdf.errors %}
+          <p class="text-rose-400 text-sm mt-1">{{ form.pdf.errors.0 }}</p>
+        {% endif %}
+
+        {% if editing and book and book.pdf %}
+  <p class="text-xs muted mt-2">
+    Current file:
+    <span class="font-mono">{{ book_filename|default:book.pdf.name }}</span>
+  </p>
+  <p class="text-xs muted">Uploading a new file will replace the current PDF.</p>
+{% endif %}
+      </div>
+
+      <button type="submit" class="mt-4 px-6 py-2 rounded-lg bg-[rgba(255,184,107,0.14)] text-accent-500 hover:opacity-90 transition font-medium">
+        {% if editing %}Save changes{% else %}Create Book{% endif %}
+      </button>
+    </form>
+
+    <p class="mt-6 text-sm">
+      <a href="{% url 'publisher_admin' %}" class="text-accent-500 hover:underline">← Back to Publisher Admin</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

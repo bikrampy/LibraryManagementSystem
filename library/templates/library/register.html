@@ -1,0 +1,39 @@
+{% extends 'library/base.html' %}
+{% block title %}Register — KitabGhar{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+  <div class="card p-8 rounded-xl">
+    <h1 class="font-display text-2xl text-white mb-3">Create account</h1>
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      <div>
+        <label class="text-sm muted mb-1 block">Username</label>
+        {{ form.username }}
+      </div>
+
+      <div>
+        <label class="text-sm muted mb-1 block">Email</label>
+        {{ form.email }}
+      </div>
+
+      <div>
+        <label class="text-sm muted mb-1 block">Register as</label>
+        {{ form.is_publisher }}
+      </div>
+
+      <div>
+        <label class="text-sm muted mb-1 block">Password</label>
+        {{ form.password1 }}
+      </div>
+
+      <div>
+        <label class="text-sm muted mb-1 block">Confirm password</label>
+        {{ form.password2 }}
+      </div>
+
+      <button type="submit" class="w-full py-3 rounded-lg bg-[rgba(255,184,107,0.14)] text-accent-500">Create account</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

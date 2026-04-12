@@ -1,0 +1,18 @@
+{% extends 'library/base.html' %}
+{% block title %}Read — {{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="card rounded-xl overflow-hidden">
+  <div class="p-6 flex items-center justify-between border-b border-[rgba(255,255,255,0.03)]">
+    <div>
+      <div class="text-xs muted">Now reading</div>
+      <div class="text-white font-display text-lg">{{ book.title }}</div>
+    </div>
+    <a href="{% url 'book_detail' book.pk %}" class="text-accent-500">Back to details</a>
+  </div>
+
+  <div class="bg-[#021028]">
+    <iframe src="{% url 'view_book_pdf' book.pk %}" class="w-full h-[82vh] border-0"></iframe>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'library/base.html' %}
+{% block title %}Login — KitabGhar{% endblock %}
+
+{% block content %}
+<div class="max-w-sm mx-auto">
+  <div class="card p-8 rounded-xl">
+    <h1 class="text-2xl font-display text-white mb-2">Welcome back</h1>
+    <p class="muted mb-6 text-sm">Sign in to access your library dashboard and borrowed books.</p>
+
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      <div>
+        <label class="text-sm muted mb-1 block">Username or Email</label>
+        {{ form.username }}
+      </div>
+
+      <div>
+        <label class="text-sm muted mb-1 block">Password</label>
+        {{ form.password }}
+      </div>
+
+      {% if form.non_field_errors %}
+        <div class="text-rose-400 text-sm">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <button type="submit" class="w-full py-3 rounded-lg bg-[rgba(255,184,107,0.14)] text-accent-500">Sign in</button>
+    </form>
+
+    <p class="mt-4 text-sm muted">New here? <a href="{% url 'register' %}" class="text-accent-500">Create account</a></p>
+  </div>
+</div>
+{% endblock %}

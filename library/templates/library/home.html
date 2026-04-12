@@ -1,0 +1,62 @@
+{% extends 'library/base.html' %}
+{% block title %}Home — KitabGhar{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+  <!-- Left: hero + CTAs -->
+  <section class="pt-6">
+    <h1 class="font-display text-5xl text-white leading-tight mb-4">Stories that stay with you.</h1>
+    <p class="muted max-w-prose mb-6">Discover curated ebooks, preview chapters, and read securely in a beautiful, distraction-free reader. KitabGhar supports publishers and readers — elegantly.</p>
+
+    <div class="flex gap-4">
+      <a href="{% url 'book_list' %}" class="inline-flex items-center gap-3 bg-[rgba(255,184,107,0.12)] text-accent-500 px-6 py-3 rounded-lg shadow hover:scale-[.995] transition font-medium">Browse Catalogue</a>
+      <a href="{% url 'register' %}" class="inline-flex items-center gap-3 border border-[rgba(255,255,255,0.04)] px-6 py-3 rounded-lg muted hover:bg-[rgba(255,255,255,0.02)] transition">Join as Reader</a>
+    </div>
+
+    <div class="mt-12 grid grid-cols-2 gap-4">
+      <div class="card p-4 rounded-lg">
+        <div class="text-sm font-semibold text-white">Featured</div>
+        <div class="mt-2 muted text-sm">Handpicked books from our publishers</div>
+      </div>
+      <div class="card p-4 rounded-lg">
+        <div class="text-sm font-semibold text-white">Secure Reader</div>
+        <div class="mt-2 muted text-sm">View-only protected PDFs inside the browser</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right: latest books preview -->
+  <aside>
+    <div class="card p-6 rounded-xl">
+      <h3 class="text-lg font-display text-white mb-3">Latest arrivals</h3>
+      {% for book in books|slice:":5" %}
+        <div class="flex items-start gap-4 py-3 border-b border-[rgba(255,255,255,0.02)]">
+          <div class="w-14 h-20 bg-[rgba(255,255,255,0.03)] rounded overflow-hidden flex items-center justify-center text-sm">
+            <span class="muted">Cover</span>
+          </div>
+          <div>
+            <a href="{% url 'book_detail' book.pk %}" class="text-white font-semibold block">{{ book.title }}</a>
+            <div class="text-xs muted mt-1">{% if book.publisher %}{{ book.publisher.username }}{% else %}Unknown{% endif %}</div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="muted">No books yet.</p>
+      {% endfor %}
+      <div class="mt-4 text-right">
+        <a href="{% url 'book_list' %}" class="text-accent-500 hover:underline text-sm">View all books →</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- About + Contact anchored sections (optional anchors) -->
+<section id="about" class="mt-20 card rounded-xl p-10 border border-[rgba(255,255,255,0.03)] animate-fade-up">
+  <h2 class="text-3xl font-semibold text-white mb-4">About Us</h2>
+  <p class="muted leading-relaxed">Welcome to KitabGhar — a modern digital platform designed to connect readers, authors, and publishers beautifully. Our mission is to make knowledge accessible, secure, and enjoyable for everyone.</p>
+</section>
+
+<section id="contact" class="mt-8 card rounded-xl p-8 border border-[rgba(255,255,255,0.03)]">
+  <h3 class="text-2xl text-white mb-2">Contact</h3>
+  <p class="muted">Reach out at <span class="text-accent-500">support@kitabghar.com</span></p>
+</section>
+{% endblock %}
